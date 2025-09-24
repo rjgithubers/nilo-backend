@@ -11,38 +11,36 @@ const db = mysql({
   },
 });
 
-const insertUser = async () => {
-  try {
-    const email = "jameboy@gmail.com";
-    const password = "123456";
- 
+// const insertUser = async () => {
+//   try {
+//     const email = "jameboy@gmail.com";
+//     const password = "123123";
 
-    const existing = await db.query(
-      `SELECT id FROM users WHERE email = ? LIMIT 1`,
-      [email]
-    );
+//     const existing = await db.query(
+//       `SELECT id FROM users WHERE email = ? LIMIT 1`,
+//       [email]
+//     );
 
-    if (existing.length > 0) {
-      console.log("Email already exists. Choose another.");
-      return;
-    }
+//     if (existing.length > 0) {
+//       console.log("Email already exists. Choose another.");
+//       return;
+//     }
 
-    const hashedPass = await bcrypt.hash(password, 10);
-    console.log(email, password)
-    const result = await db.query(
-      `INSERT INTO users(email, password) VALUES(?, ?)`,
-      [email, hashedPass]
-    );
-    console.log(result);
+//     const hashedPass = await bcrypt.hash(password, 10);
 
-    console.log("User inserted:", result);
-  } catch (err) {
-    console.error("Error inserting user:", err);
-  } finally {
-    await db.end();
-  }
-};
+//     const result = await db.query(
+//       `INSERT INTO users(email, password) VALUES(?, ?)`,
+//       [email, hashedPass]
+//     );
 
-insertUser();
+//     console.log("User inserted:", result);
+//   } catch (err) {
+//     console.error("Error inserting user:", err);
+//   } finally {
+//     await db.end();
+//   }
+// };
+
+// insertUser();
 
 module.exports = db;
